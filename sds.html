@@ -3,17 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>System zarządzania ŚDS</title>
+    <title>System ŚDS — zgodny z rozporządzeniem (Dz.U. 2020 poz. 249)</title>
     <style>
         :root {
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
+            --primary: #1d4ed8;
+            --primary-hover: #1e40af;
             --danger: #dc2626;
             --warning: #d97706;
-            --success: #16a34a;
+            --success: #15803d;
             --bg: #f3f4f6;
             --card: #ffffff;
             --text: #1f2937;
+            --muted: #6b7280;
             --border: #e5e7eb;
         }
 
@@ -27,40 +28,39 @@
         }
 
         .container {
-            max-width: 1100px;
+            max-width: 1180px;
             margin: 0 auto;
             background: var(--card);
             padding: 24px;
             border-radius: 10px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
         }
 
-        h1, h2, h3 {
-            margin-top: 0;
-            color: #111827;
-        }
+        h1, h2, h3 { margin-top: 0; color: #111827; }
 
         header {
             display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
             justify-content: space-between;
             align-items: center;
             border-bottom: 2px solid var(--border);
             padding-bottom: 16px;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
+
+        .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
         .btn {
             background-color: var(--primary);
-            color: white;
+            color: #fff;
             border: none;
             padding: 8px 16px;
             border-radius: 6px;
             cursor: pointer;
             font-size: 14px;
             font-weight: 500;
-            transition: background 0.2s;
         }
-
         .btn:hover { background-color: var(--primary-hover); }
         .btn-secondary { background-color: #6b7280; }
         .btn-secondary:hover { background-color: #4b5563; }
@@ -68,22 +68,9 @@
         .btn-danger { background-color: var(--danger); }
         .btn-sm { padding: 5px 10px; font-size: 13px; }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 16px;
-        }
-
-        th, td {
-            padding: 12px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-        }
-
-        th {
-            background-color: #f9fafb;
-            font-weight: 600;
-        }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+        th { background-color: #f9fafb; font-weight: 600; font-size: 13px; }
 
         .badge {
             display: inline-block;
@@ -91,27 +78,18 @@
             border-radius: 9999px;
             font-size: 12px;
             font-weight: 600;
-            background: #e0e7ff;
-            color: #3730a3;
+            background: #dbeafe;
+            color: #1e40af;
         }
-
         .badge-warning { background: #fef3c7; color: #92400e; }
         .badge-danger { background: #fee2e2; color: #991b1b; }
         .badge-success { background: #dcfce7; color: #166534; }
 
         .hidden { display: none !important; }
+        .form-group { margin-bottom: 14px; }
+        label { display: block; font-weight: 500; margin-bottom: 5px; font-size: 14px; }
 
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        label {
-            display: block;
-            font-weight: 500;
-            margin-bottom: 6px;
-        }
-
-        input[type="text"], input[type="date"], select, textarea {
+        input[type="text"], input[type="date"], input[type="number"], select, textarea {
             width: 100%;
             padding: 8px 12px;
             border: 1px solid var(--border);
@@ -122,38 +100,33 @@
 
         .tabs {
             display: flex;
-            gap: 8px;
+            gap: 6px;
+            flex-wrap: wrap;
             border-bottom: 1px solid var(--border);
             margin-bottom: 20px;
         }
-
         .tab {
-            padding: 10px 16px;
+            padding: 10px 14px;
             cursor: pointer;
             border: none;
             background: none;
             font-weight: 500;
-            color: #6b7280;
+            color: var(--muted);
             border-bottom: 2px solid transparent;
         }
-
-        .tab.active {
-            color: var(--primary);
-            border-bottom-color: var(--primary);
-        }
+        .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
 
         .alert {
             padding: 12px 16px;
             border-radius: 6px;
-            margin-bottom: 16px;
-            font-weight: 500;
+            margin-bottom: 12px;
+            font-size: 14px;
         }
+        .alert-warning { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+        .alert-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+        .alert-info { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
 
-        .alert-warning { background-color: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-        .alert-danger { background-color: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-        .alert-info { background-color: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
-
-        .question-card {
+        .question-card, .box {
             background: #f9fafb;
             padding: 14px;
             border-radius: 6px;
@@ -161,12 +134,8 @@
             margin-bottom: 12px;
         }
 
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
         .summary-box {
             background: #eff6ff;
             border: 1px solid #bfdbfe;
@@ -174,19 +143,27 @@
             border-radius: 6px;
             margin-top: 16px;
         }
+        .legal-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+        .checkbox-row { display: flex; align-items: center; gap: 8px; }
+        .checkbox-row input { width: auto; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <!-- GŁÓWNY EKRAN: LISTA UCZESTNIKÓW -->
+    <!-- LISTA UCZESTNIKÓW -->
     <div id="view-list">
         <header>
             <div>
                 <h1>Środowiskowy Dom Samopomocy</h1>
-                <p style="margin:0; color:#6b7280; font-size:14px;">Rejestr uczestników, IPPWA oraz ewidencja obecności</p>
+                <p style="margin:0; color:var(--muted); font-size:13px;">
+                    Rejestr uczestników, IPPWA, ewidencja (§ 24) oraz wskaźniki (§ 12, § 25) — rozporządzenie (Dz.U. z 2020 r. poz. 249)
+                </p>
             </div>
-            <button class="btn" onclick="openAddModal()">+ Dodaj uczestnika</button>
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="showView('compliance')">Standardy, etaty i sprawozdanie</button>
+                <button class="btn" onclick="openAddView()">+ Dodaj uczestnika</button>
+            </div>
         </header>
 
         <div id="alerts-container"></div>
@@ -194,10 +171,11 @@
         <table>
             <thead>
                 <tr>
-                    <th>Imię i nazwisko</th>
-                    <th>Typ domu</th>
-                    <th>Decyzja do</th>
-                    <th>Ocena półroczna</th>
+                    <th>Imię i nazwisko / ID</th>
+                    <th>Typ domu (§ 3)</th>
+                    <th>Decyzja do / tryb (§ 7)</th>
+                    <th>Ocena IPPWA (≤ 6 mies., § 13)</th>
+                    <th>Nieobecności z rzędu</th>
                     <th>Akcje</th>
                 </tr>
             </thead>
@@ -205,99 +183,144 @@
         </table>
     </div>
 
-    <!-- FORMULARZ DODAWANIA UCZESTNIKA -->
+    <!-- DODAWANIE UCZESTNIKA -->
     <div id="view-add" class="hidden">
         <header>
-            <h2>Dodaj nowego uczestnika</h2>
+            <h2>Nowy wpis w ewidencji uczestników (§ 24 ust. 3 pkt 1 lit. a)</h2>
             <button class="btn btn-secondary" onclick="showView('list')">Powrót do listy</button>
         </header>
-        <form id="add-participant-form" onsubmit="saveNewParticipant(event)">
+        <form onsubmit="saveNewParticipant(event)">
             <div class="grid-2">
                 <div class="form-group">
                     <label>Imię i nazwisko</label>
                     <input type="text" id="new-name" required placeholder="np. Jan Kowalski">
                 </div>
                 <div class="form-group">
-                    <label>Typ domu</label>
+                    <label>PESEL lub numer dokumentu tożsamości</label>
+                    <input type="text" id="new-id-doc" required placeholder="np. 90010112345">
+                </div>
+                <div class="form-group">
+                    <label>Data i miejsce urodzenia</label>
+                    <input type="text" id="new-birth" placeholder="np. 01.01.1990, Rzeszów">
+                </div>
+                <div class="form-group">
+                    <label>Adres zamieszkania i telefon uczestnika</label>
+                    <input type="text" id="new-contact" placeholder="np. ul. Kwiatowa 1, tel. 600-000-000">
+                </div>
+                <div class="form-group">
+                    <label>Opiekun (imię, nazwisko, adres, telefon — § 2 pkt 4)</label>
+                    <input type="text" id="new-guardian" placeholder="np. Maria Nowak, tel. 600-111-222">
+                </div>
+                <div class="form-group">
+                    <label>Typ domu (§ 3 ust. 1)</label>
                     <select id="new-type" required>
-                        <option value="A">Typ A (osoby przewlekle psychicznie chore)</option>
-                        <option value="B">Typ B (osoby z niepełnosprawnością intelektualną)</option>
-                        <option value="C">Typ C (osoby wykazujące inne przewlekłe zaburzenia)</option>
-                        <option value="D">Typ D (niepełnosprawność sprzężona i spektrum autyzmu)</option>
+                        <option value="A">Typ A — osoby przewlekle psychicznie chore</option>
+                        <option value="B">Typ B — osoby z niepełnosprawnością intelektualną</option>
+                        <option value="C">Typ C — inne przewlekłe zaburzenia czynności psychicznych</option>
+                        <option value="D">Typ D — spektrum autyzmu lub niepełnosprawności sprzężone</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Data ważności decyzji</label>
+                    <label>Tryb decyzji kierującej (§ 7 ust. 5–8)</label>
+                    <select id="new-decision-mode">
+                        <option value="initial_3m">Decyzja wstępna (pierwsze skierowanie — do 3 mies., § 7 ust. 6)</option>
+                        <option value="planned">Decyzja na realizację IPPWA (§ 7 ust. 7)</option>
+                        <option value="extended">Decyzja przedłużona (§ 7 ust. 8 — bez aktualizacji zaświadczeń, ust. 8a)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Data ważności decyzji (dd.mm.rrrr)</label>
                     <input type="date" id="new-decision-date" required>
                 </div>
                 <div class="form-group">
-                    <label>Data rozpoczęcia / ostatniej oceny (do wyliczenia 6 mies.)</label>
+                    <label>Data przyjęcia do domu (§ 24 ust. 3 pkt 1 lit. a)</label>
+                    <input type="date" id="new-admission-date" required>
+                </div>
+                <div class="form-group">
+                    <label>Data ostatniej oceny / rozpoczęcia okresu 6-mies.</label>
                     <input type="date" id="new-start-date" required>
                 </div>
             </div>
-            <button type="submit" class="btn">Zapisz uczestnika</button>
+            <div class="form-group checkbox-row">
+                <input type="checkbox" id="new-has-cert">
+                <label for="new-has-cert" style="margin:0;">Kopia orzeczenia o niepełnosprawności / stopniu w dokumentacji (§ 24 ust. 2)</label>
+            </div>
+            <button type="submit" class="btn">Zapisz w ewidencji</button>
         </form>
     </div>
 
-    <!-- EKRAN SZCZEGÓŁÓW UCZESTNIKA (IPPWA, OCENA PÓŁROCZNA, OBECNOŚĆ) -->
+    <!-- SZCZEGÓŁY UCZESTNIKA -->
     <div id="view-details" class="hidden">
         <header>
             <div>
-                <h2 id="detail-name" style="margin-bottom:4px;">Imię Nazwisko</h2>
-                <span id="detail-meta" style="color:#6b7280; font-size:14px;"></span>
+                <h2 id="detail-name" style="margin-bottom:4px;"></h2>
+                <div id="detail-meta" style="color:var(--muted); font-size:13px;"></div>
             </div>
             <button class="btn btn-secondary" onclick="showView('list')">← Powrót do listy</button>
         </header>
 
         <div class="tabs">
-            <button class="tab active" onclick="switchTab('ippwa')">IPPWA (Ocena i Treningi)</button>
-            <button class="tab" onclick="switchTab('review')">Ocena półroczna</button>
-            <button class="tab" onclick="switchTab('attendance')">Ewidencja obecności</button>
+            <button class="tab active" data-tab="ippwa" onclick="switchTab('ippwa')">IPPWA (§ 2, § 13–14)</button>
+            <button class="tab" data-tab="review" onclick="switchTab('review')">Ocena półroczna (§ 13 ust. 2–3)</button>
+            <button class="tab" data-tab="attendance" onclick="switchTab('attendance')">Ewidencja obecności (§ 7 ust. 9, § 24)</button>
+            <button class="tab" data-tab="docs" onclick="switchTab('docs')">Dokumentacja ind. (§ 24 ust. 2, 8)</button>
         </div>
 
-        <!-- ZAKŁADKA 1: IPPWA -->
+        <!-- IPPWA -->
         <div id="tab-ippwa">
-            <p style="color:#4b5563; font-size:14px;">Odpowiedz na poniższe pytania dotyczące umiejętności i wymagań uczestnika. Na ich podstawie system zaproponuje zakres treningów do Indywidualnego Planu Postępowania Wspierająco-Aktywizującego.</p>
-            
-            <div id="ippwa-questions"></div>
+            <div class="box">
+                <div class="form-group checkbox-row">
+                    <input type="checkbox" id="ippwa-agreement" onchange="saveIPPWAHeader()">
+                    <label for="ippwa-agreement" style="margin:0;">
+                        Realizacja IPPWA w porozumieniu z uczestnikiem lub jego opiekunem (§ 13 ust. 1)
+                    </label>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label>Forma realizacji usług (§ 7 ust. 2, § 17)</label>
+                    <select id="ippwa-form" onchange="saveIPPWAHeader()">
+                        <option value="dzienny">Pobyt dzienny — zajęcia zespołowe i/lub indywidualne</option>
+                        <option value="calodobowy">Pobyt całodobowy — całodobowy trening samoobsługi i umiejętności społecznych (§ 7 ust. 2, § 16)</option>
+                    </select>
+                </div>
+            </div>
 
-            <button class="btn" onclick="saveAndGenerateIPPWA()">Zapisz ocenę i wygeneruj plan treningów</button>
+            <div id="ippwa-questions"></div>
+            <button class="btn" onclick="saveAndGenerateIPPWA()">Zapisz ocenę i wygeneruj IPPWA</button>
 
             <div id="ippwa-result" class="summary-box hidden">
-                <h3>Wygenerowany plan treningów (IPPWA)</h3>
+                <h3>Proponowany zakres usług i treningów (§ 14)</h3>
                 <ul id="ippwa-trainings-list"></ul>
                 <div class="form-group" style="margin-top:12px;">
-                    <label>Dodatkowe uwagi / cele indywidualne:</label>
-                    <textarea id="ippwa-notes" rows="3" placeholder="Wpisz indywidualne ustalenia..."></textarea>
+                    <label>Indywidualne cele, uwagi i modyfikacje:</label>
+                    <textarea id="ippwa-notes" rows="3"></textarea>
                     <button class="btn btn-sm btn-success" style="margin-top:8px;" onclick="saveIPPWANotes()">Zapisz uwagi</button>
                 </div>
             </div>
         </div>
 
-        <!-- ZAKŁADKA 2: OCENA PÓŁROCZNA -->
+        <!-- OCENA PÓŁROCZNA -->
         <div id="tab-review" class="hidden">
             <div id="review-status-alert"></div>
             <div class="form-group">
-                <label>Data wykonania nowej oceny półrocznej:</label>
+                <label>Data posiedzenia zespołu wspierająco-aktywizującego (§ 13 ust. 2)</label>
                 <input type="date" id="review-date-input">
             </div>
             <div class="form-group">
-                <label>Opis postępów i realizacji IPPWA:</label>
-                <textarea id="review-notes-input" rows="4" placeholder="Opisz efekty treningów oraz ewentualne modyfikacje planu..."></textarea>
+                <label>Rezultaty IPPWA, modyfikacje i ewentualny wniosek o inne formy wsparcia (§ 13 ust. 3)</label>
+                <textarea id="review-notes-input" rows="4" placeholder="np. osiągnięcie samodzielności uzasadniające wniosek o WTZ / zatrudnienie..."></textarea>
             </div>
-            <button class="btn btn-success" onclick="saveSemiAnnualReview()">Zatwierdź ocenę półroczną (przesuwa termin o 6 mies.)</button>
-
-            <h3 style="margin-top:24px;">Historia ocen</h3>
-            <ul id="review-history-list" style="color:#374151;"></ul>
+            <button class="btn btn-success" onclick="saveSemiAnnualReview()">Zatwierdź ocenę (nowy termin za 6 mies.)</button>
+            <h3 style="margin-top:20px;">Historia ocen</h3>
+            <ul id="review-history-list"></ul>
         </div>
 
-        <!-- ZAKŁADKA 3: EWIDENCJA OBECNOŚCI -->
+        <!-- OBECNOŚĆ -->
         <div id="tab-attendance" class="hidden">
             <div id="absence-warning" class="alert alert-danger hidden">
-                ⚠️ Uwaga: Odnotowano nieobecność dłuższą niż 10 dni! Wymagane jest dodanie notatki wyjaśniającej powód nieobecności.
+                Nieobecność przekracza <strong>10 dni roboczych</strong> — wymagana notatka wyjaśniająca (§ 7 ust. 9, § 24 ust. 3 pkt 1 lit. a). W razie częstych nieobecności &gt; 10 dni roboczych możliwe jest skierowanie dodatkowych osób (maks. do 20% miejsc w domu).
             </div>
 
-            <div class="grid-2">
+            <div class="grid-3">
                 <div class="form-group">
                     <label>Data</label>
                     <input type="date" id="att-date">
@@ -309,172 +332,277 @@
                         <option value="nieobecny">Nieobecny</option>
                     </select>
                 </div>
+                <div class="form-group">
+                    <label>Potwierdził podpisem (§ 24 ust. 4)</label>
+                    <select id="att-signer">
+                        <option value="uczestnik">Uczestnik</option>
+                        <option value="pracownik">Upoważniony pracownik domu</option>
+                    </select>
+                </div>
             </div>
 
             <div class="form-group">
-                <label id="att-note-label">Notatka / powód nieobecności (opcjonalnie):</label>
-                <textarea id="att-note" rows="2" placeholder="np. zwolnienie lekarskie, pobyt w szpitalu, wyjazd rodzinny..."></textarea>
+                <label id="att-note-label">Notatka / przyczyna nieobecności:</label>
+                <textarea id="att-note" rows="2" placeholder="np. pobyt w szpitalu, zwolnienie lekarskie..."></textarea>
             </div>
+            <button class="btn" onclick="addAttendanceRecord()">Zapisz wpis</button>
 
-            <button class="btn" onclick="addAttendanceRecord()">Zapisz wpis obecności</button>
-
-            <h3 style="margin-top:24px;">Historia obecności (<span id="consecutive-absences-count">0</span> ostatnich dni nieobecności z rzędu)</h3>
+            <h3 style="margin-top:20px;">
+                Ewidencja (<span id="consecutive-absences-count">0</span> kolejnych nieobecności)
+            </h3>
             <table>
                 <thead>
                     <tr>
                         <th>Data</th>
                         <th>Status</th>
-                        <th>Notatka</th>
+                        <th>Potwierdzenie</th>
+                        <th>Notatka / przyczyna</th>
                         <th>Akcja</th>
                     </tr>
                 </thead>
                 <tbody id="attendance-tbody"></tbody>
             </table>
         </div>
+
+        <!-- DOKUMENTACJA INDYWIDUALNA -->
+        <div id="tab-docs" class="hidden">
+            <div class="alert alert-info">
+                Dokumentacja wewnętrzna domu (§ 24 ust. 8–9): dostęp ma kierownik i uprawniony zespół; udostępnienie uczestnikowi/opiekunowi lub osobom trzecim wymaga zgody (wgląd przysługuje też organom kontroli).
+            </div>
+            <div class="box">
+                <p><strong>PESEL / dokument:</strong> <span id="doc-id"></span></p>
+                <p><strong>Data i miejsce urodzenia:</strong> <span id="doc-birth"></span></p>
+                <p><strong>Adres i telefon uczestnika:</strong> <span id="doc-contact"></span></p>
+                <p><strong>Opiekun:</strong> <span id="doc-guardian"></span></p>
+                <p><strong>Data przyjęcia:</strong> <span id="doc-admission"></span></p>
+                <div class="form-group checkbox-row">
+                    <input type="checkbox" id="doc-consent" onchange="saveDocConsent()">
+                    <label for="doc-consent" style="margin:0;">Pisemna zgoda na udostępnienie dokumentacji osobom trzecim (§ 24 ust. 8)</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STANDARDY, ETATY I SPRAWOZDAWCZOŚĆ -->
+    <div id="view-compliance" class="hidden">
+        <header>
+            <h2>Standardy, wskaźniki etatów i sprawozdawczość</h2>
+            <button class="btn btn-secondary" onclick="showView('list')">Powrót do listy</button>
+        </header>
+
+        <div class="grid-3">
+            <div class="form-group">
+                <label>Liczba miejsc w domu (§ 5)</label>
+                <input type="number" id="comp-places" min="1" value="30" onchange="renderCompliance()">
+                <div class="legal-note">Limit kierowania dodatkowych osób przy częstych nieobecnościach &gt; 10 dni roboczych: maks. 20% (§ 7 ust. 9).</div>
+            </div>
+            <div class="form-group">
+                <label>Zatrudnione etaty zespołu wspierająco-aktywizującego (§ 12)</label>
+                <input type="number" id="comp-fte" min="0" step="0.5" value="6" onchange="renderCompliance()">
+            </div>
+            <div class="form-group">
+                <label>Ostatnie szkolenie zespołu (§ 23 ust. 1)</label>
+                <input type="date" id="comp-training-date" onchange="renderCompliance()">
+                <div class="legal-note">Co najmniej raz na 6 miesięcy; szkolenie z § 14 pkt 2a (AAC) dla prowadzących nie rzadziej niż raz na 3 lata (§ 23 ust. 2).</div>
+            </div>
+        </div>
+
+        <div id="compliance-output" class="box"></div>
+
+        <h3>Roczne sprawozdanie z działalności (§ 25 — termin: do 15 lutego)</h3>
+        <div id="report-output" class="summary-box"></div>
     </div>
 </div>
 
 <script>
-    // Pytania do IPPWA i przypisane im rekomendacje treningowe
     const IPPWA_QUESTIONS = [
         {
-            id: 'q_hygiene',
-            label: '1. Higiena osobista i dbanie o wygląd zewnętrzny',
-            options: [
-                { val: '0', text: 'Samodzielny - nie wymaga wsparcia', training: null },
-                { val: '1', text: 'Wymaga częściowej pomocy / przypominania', training: 'Trening dbałości o wygląd zewnętrzny i higienę osobistą (wsparcie motywacyjne)' },
-                { val: '2', text: 'Wymaga pełnego wsparcia i instruktażu', training: 'Intensywny trening umiejętności samoobsługowych i higieny' }
-            ]
-        },
-        {
-            id: 'q_cooking',
-            label: '2. Przygotowywanie posiłków i obsługa sprzętu AGD',
-            options: [
-                { val: '0', text: 'Samodzielny - przygotowuje proste posiłki', training: null },
-                { val: '1', text: 'Wymaga asekuracji przy użyciu sprzętu', training: 'Trening kulinarny (doskonalenie umiejętności i bezpieczeństwo)' },
-                { val: '2', text: 'Brak umiejętności lub duże ograniczenia', training: 'Podstawowy trening kulinarny (proste czynności przygotowawcze)' }
-            ]
-        },
-        {
-            id: 'q_budget',
-            label: '3. Gospodarowanie środkami finansowymi i robienie zakupów',
+            id: 'q_daily',
+            label: '1. Funkcjonowanie w codziennym życiu (§ 14 pkt 1)',
             options: [
                 { val: '0', text: 'Samodzielny', training: null },
-                { val: '1', text: 'Wymaga pomocy w planowaniu budżetu', training: 'Trening budżetowy i robienia zakupów' },
-                { val: '2', text: 'Nie rozpoznaje wartości pieniędzy / brak samodzielności', training: 'Edukacja praktyczna z zakresu podstaw gospodarowania pieniędzmi' }
+                { val: '1', text: 'Częściowe wsparcie / przypominanie', training: 'Trening funkcjonowania w codziennym życiu (wygląd, higiena, umiejętności praktyczne, budżet — § 14 pkt 1)' },
+                { val: '2', text: 'Pełne wsparcie / trening kulinarny i samoobsługi', training: 'Intensywny trening samoobsługi i trening kulinarny (§ 14 pkt 1, § 16)' }
             ]
         },
         {
             id: 'q_social',
-            label: '4. Komunikacja i funkcjonowanie w grupie (interakcje społeczne)',
+            label: '2. Umiejętności interpersonalne i rozwiązywanie problemów (§ 14 pkt 2)',
             options: [
-                { val: '0', text: 'Nawiązuje i podtrzymuje prawidłowe relacje', training: null },
-                { val: '1', text: 'Trudności z asertywnością lub rozwiązywaniem konfliktów', training: 'Trening umiejętności społecznych (TUS) i komunikacji' },
-                { val: '2', text: 'Silne wycofanie lub trudności w porozumiewaniu się (np. spektrum autyzmu)', training: 'Indywidualne wsparcie komunikacyjne / komunikacja alternatywna (AAC) i integracja sensoryczna' }
+                { val: '0', text: 'Prawidłowe relacje społeczne', training: null },
+                { val: '1', text: 'Trudności w relacjach lub sytuacjach urzędowych/zakupowych', training: 'Trening umiejętności interpersonalnych i rozwiązywania problemów (§ 14 pkt 2)' },
+                { val: '2', text: 'Znaczne trudności w komunikacji / relacjach', training: 'Indywidualny trening umiejętności interpersonalnych i wsparcie w grupie (§ 14 pkt 2, § 17)' }
+            ]
+        },
+        {
+            id: 'q_comm',
+            label: '3. Komunikacja werbalna i alternatywna AAC (§ 14 pkt 2a)',
+            options: [
+                { val: '0', text: 'Swobodna komunikacja werbalna', training: null },
+                { val: '1', text: 'Okresowe trudności w porozumiewaniu się', training: 'Trening umiejętności komunikacyjnych (§ 14 pkt 2a)' },
+                { val: '2', text: 'Istotne problemy w komunikacji werbalnej (np. spektrum autyzmu)', training: 'Trening komunikacyjny z wykorzystaniem AAC (§ 14 pkt 2a)' }
             ]
         },
         {
             id: 'q_leisure',
-            label: '5. Organizacja czasu wolnego i rozwijanie zainteresowań',
+            label: '4. Czas wolny i terapia ruchowa (§ 14 pkt 3, 8)',
             options: [
-                { val: '0', text: 'Potrafi samodzielnie zorganizować czas', training: null },
-                { val: '1', text: 'Wymaga zachęty do aktywności', training: 'Trening umiejętności spędzania czasu wolnego / terapia zajęciowa (pracownie)' },
-                { val: '2', text: 'Bierność, brak inicjatywy', training: 'Aktywizacja poprzez arteterapię, muzykoterapię lub zajęcia ruchowe' }
+                { val: '0', text: 'Samodzielnie organizuje czas i aktywność', training: null },
+                { val: '1', text: 'Wymaga ukierunkowania', training: 'Trening umiejętności spędzania czasu wolnego (§ 14 pkt 3)' },
+                { val: '2', text: 'Niska aktywność fizyczna / potrzeba ruchu', training: 'Trening czasu wolnego oraz terapia ruchowa — sport, turystyka, rekreacja (§ 14 pkt 3, 8)' }
+            ]
+        },
+        {
+            id: 'q_support',
+            label: '5. Poradnictwo, sprawy urzędowe, zdrowie, opieka i aktywizacja (§ 14 pkt 4–7, 10)',
+            options: [
+                { val: '0', text: 'Nie wymaga dodatkowego wsparcia', training: null },
+                { val: '1', text: 'Wymaga poradnictwa, spraw urzędowych lub wsparcia zdrowotnego', training: 'Poradnictwo psychologiczne, pomoc w sprawach urzędowych i dostępie do świadczeń zdrowotnych (§ 14 pkt 4–6)' },
+                { val: '2', text: 'Wymaga niezbędnej opieki lub przygotowania do WTZ / zatrudnienia', training: 'Niezbędna opieka oraz formy przygotowujące do WTZ lub zatrudnienia (§ 14 pkt 7, 10)' }
             ]
         }
     ];
 
-    const TYPE_DESCRIPTIONS = {
-        'A': 'Typ A (przewlekle psychicznie chorzy)',
-        'B': 'Typ B (niepełnosprawność intelektualna)',
-        'C': 'Typ C (inne przewlekłe zaburzenia)',
-        'D': 'Typ D (niepełnosprawność sprzężona i spektrum autyzmu)'
+    const TYPE_LABELS = {
+        A: 'Typ A (§ 3 ust. 1 pkt 1)',
+        B: 'Typ B (§ 3 ust. 1 pkt 2)',
+        C: 'Typ C (§ 3 ust. 1 pkt 3)',
+        D: 'Typ D — spektrum autyzmu lub niepełnosprawności sprzężone (§ 3 ust. 1 pkt 4)'
     };
 
-    // Inicjalizacja danych (z przykładowym uczestnikiem Adam Nowak)
-    let participants = JSON.parse(localStorage.getItem('sds_participants')) || [
+    const DECISION_LABELS = {
+        initial_3m: 'Wstępna (≤ 3 mies., § 7 ust. 6)',
+        planned: 'Realizacja IPPWA (§ 7 ust. 7)',
+        extended: 'Przedłużona (§ 7 ust. 8)'
+    };
+
+    const STORAGE_KEY = 'sds_participants_dz2020_249_v1';
+
+    let participants = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
         {
             id: 1,
             name: 'Adam Nowak',
+            idDoc: 'brak wpisu (uzupełnij PESEL/dowód)',
+            birth: '-',
+            contact: '-',
+            guardian: '-',
             type: 'D',
+            decisionMode: 'planned',
             decisionDate: '2027-12-12',
-            nextReviewDate: getFutureDate(60), // za 60 dni od dziś
-            ippwa: { answers: {}, notes: '' },
+            admissionDate: '2024-01-10',
+            nextReviewDate: addMonths(todayISO(), 3),
+            hasCert: true,
+            consentThirdParty: false,
+            ippwa: { agreement: true, form: 'dzienny', answers: {}, notes: '' },
             reviews: [],
             attendance: []
         }
     ];
 
-    let currentParticipantId = null;
+    let currentId = null;
 
-    function saveData() {
-        localStorage.setItem('sds_participants', JSON.stringify(participants));
-    }
-
-    function formatDatePL(isoDate) {
-        if (!isoDate) return '-';
-        const [y, m, d] = isoDate.split('-');
+    function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(participants)); }
+    function todayISO() { return new Date().toISOString().split('T')[0]; }
+    function formatDatePL(iso) {
+        if (!iso) return '-';
+        const [y, m, d] = iso.split('-');
         return `${d}.${m}.${y}`;
     }
-
-    function getTodayISO() {
-        return new Date().toISOString().split('T')[0];
-    }
-
-    function getFutureDate(days) {
-        const d = new Date();
-        d.setDate(d.getDate() + days);
-        return d.toISOString().split('T')[0];
-    }
-
-    function addMonths(isoDate, months) {
-        const d = new Date(isoDate);
+    function addMonths(iso, months) {
+        const d = new Date(iso);
         d.setMonth(d.getMonth() + months);
         return d.toISOString().split('T')[0];
     }
-
-    function daysUntil(isoDate) {
-        const today = new Date(getTodayISO());
-        const target = new Date(isoDate);
-        return Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+    function daysUntil(iso) {
+        const now = new Date(todayISO());
+        const target = new Date(iso);
+        return Math.ceil((target - now) / 86400000);
     }
 
-    function showView(viewName) {
-        document.getElementById('view-list').classList.add('hidden');
-        document.getElementById('view-add').classList.add('hidden');
-        document.getElementById('view-details').classList.add('hidden');
-        document.getElementById(`view-${viewName}`).classList.remove('hidden');
-
-        if (viewName === 'list') {
-            renderList();
+    function countConsecutiveAbsences(list) {
+        const sorted = [...list].sort((a, b) => b.date.localeCompare(a.date));
+        let count = 0;
+        for (const item of sorted) {
+            if (item.status === 'nieobecny') count++;
+            else break;
         }
+        return count;
+    }
+
+    function showView(name) {
+        ['view-list', 'view-add', 'view-details', 'view-compliance'].forEach(id => {
+            document.getElementById(id).classList.add('hidden');
+        });
+        document.getElementById(`view-${name}`).classList.remove('hidden');
+        if (name === 'list') renderList();
+        if (name === 'compliance') renderCompliance();
+    }
+
+    function openAddView() {
+        document.getElementById('new-admission-date').value = todayISO();
+        document.getElementById('new-start-date').value = todayISO();
+        showView('add');
+    }
+
+    function saveNewParticipant(e) {
+        e.preventDefault();
+        const start = document.getElementById('new-start-date').value;
+        participants.push({
+            id: Date.now(),
+            name: document.getElementById('new-name').value.trim(),
+            idDoc: document.getElementById('new-id-doc').value.trim(),
+            birth: document.getElementById('new-birth').value.trim() || '-',
+            contact: document.getElementById('new-contact').value.trim() || '-',
+            guardian: document.getElementById('new-guardian').value.trim() || '-',
+            type: document.getElementById('new-type').value,
+            decisionMode: document.getElementById('new-decision-mode').value,
+            decisionDate: document.getElementById('new-decision-date').value,
+            admissionDate: document.getElementById('new-admission-date').value,
+            nextReviewDate: addMonths(start, 6),
+            hasCert: document.getElementById('new-has-cert').checked,
+            consentThirdParty: false,
+            ippwa: { agreement: false, form: 'dzienny', answers: {}, notes: '' },
+            reviews: [],
+            attendance: []
+        });
+        saveData();
+        e.target.reset();
+        showView('list');
     }
 
     function renderList() {
         const tbody = document.getElementById('participants-tbody');
-        const alertsContainer = document.getElementById('alerts-container');
+        const alerts = document.getElementById('alerts-container');
         tbody.innerHTML = '';
-        alertsContainer.innerHTML = '';
+        alerts.innerHTML = '';
+
+        let autismCount = 0;
 
         participants.forEach(p => {
-            const daysLeft = daysUntil(p.nextReviewDate);
-            let reviewBadge = '';
-            if (daysLeft < 0) {
-                reviewBadge = `<span class="badge badge-danger">Po terminie! (${formatDatePL(p.nextReviewDate)})</span>`;
-                alertsContainer.innerHTML += `<div class="alert alert-danger">Ocena półroczna uczestnika <strong>${p.name}</strong> jest po terminie (${formatDatePL(p.nextReviewDate)}).</div>`;
-            } else if (daysLeft <= 14) {
-                reviewBadge = `<span class="badge badge-warning">Za ${daysLeft} dni (${formatDatePL(p.nextReviewDate)})</span>`;
-                alertsContainer.innerHTML += `<div class="alert alert-warning">Zbliża się termin oceny półrocznej uczestnika <strong>${p.name}</strong>: do ${formatDatePL(p.nextReviewDate)}.</div>`;
-            } else {
-                reviewBadge = `<span class="badge badge-success">Do ${formatDatePL(p.nextReviewDate)}</span>`;
+            if (p.type === 'D') autismCount++;
+            const days = daysUntil(p.nextReviewDate);
+            const streak = countConsecutiveAbsences(p.attendance);
+
+            let reviewBadge = `<span class="badge badge-success">Do ${formatDatePL(p.nextReviewDate)}</span>`;
+            if (days < 0) {
+                reviewBadge = `<span class="badge badge-danger">Po terminie (${formatDatePL(p.nextReviewDate)})</span>`;
+                alerts.innerHTML += `<div class="alert alert-danger"><strong>${p.name}:</strong> ocena IPPWA po terminie (§ 13 ust. 2 — ${formatDatePL(p.nextReviewDate)}).</div>`;
+            } else if (days <= 14) {
+                reviewBadge = `<span class="badge badge-warning">Za ${days} dni (${formatDatePL(p.nextReviewDate)})</span>`;
+                alerts.innerHTML += `<div class="alert alert-warning"><strong>${p.name}:</strong> termin oceny IPPWA do ${formatDatePL(p.nextReviewDate)}.</div>`;
+            }
+
+            if (streak > 10) {
+                alerts.innerHTML += `<div class="alert alert-danger"><strong>${p.name}:</strong> nieobecność &gt; 10 dni (${streak} z rzędu) — wymagana notatka (§ 7 ust. 9, § 24 ust. 3).</div>`;
             }
 
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td><strong>${p.name}</strong></td>
-                <td><span class="badge">${p.type}</span> <small style="color:#6b7280">${TYPE_DESCRIPTIONS[p.type].replace(/Typ [A-D] /, '')}</small></td>
-                <td>${formatDatePL(p.decisionDate)}</td>
+                <td><strong>${p.name}</strong><div class="legal-note">${p.idDoc}</div></td>
+                <td><span class="badge">${p.type}</span><div class="legal-note">${TYPE_LABELS[p.type]}</div></td>
+                <td>${formatDatePL(p.decisionDate)}<div class="legal-note">${DECISION_LABELS[p.decisionMode] || ''}</div></td>
                 <td>${reviewBadge}</td>
+                <td>${streak > 10 ? `<span class="badge badge-danger">${streak} (notatka!)</span>` : streak}</td>
                 <td>
                     <button class="btn btn-sm" onclick="openDetails(${p.id}, 'ippwa')">IPPWA</button>
                     <button class="btn btn-sm btn-secondary" onclick="openDetails(${p.id}, 'attendance')">Obecność</button>
@@ -482,95 +610,66 @@
             `;
             tbody.appendChild(tr);
         });
+
+        if (autismCount > 3) {
+            alerts.innerHTML += `<div class="alert alert-info">W rejestrze widnieje <strong>${autismCount}</strong> uczestników typu D — w standardzie obiektu sprawdź odrębny pokój wyciszeń (§ 18 pkt 5 lit. c).</div>`;
+        }
     }
 
-    function openAddModal() {
-        document.getElementById('new-start-date').value = getTodayISO();
-        showView('add');
-    }
-
-    function saveNewParticipant(e) {
-        e.preventDefault();
-        const startDate = document.getElementById('new-start-date').value;
-        const newP = {
-            id: Date.now(),
-            name: document.getElementById('new-name').value.trim(),
-            type: document.getElementById('new-type').value,
-            decisionDate: document.getElementById('new-decision-date').value,
-            nextReviewDate: addMonths(startDate, 6),
-            ippwa: { answers: {}, notes: '' },
-            reviews: [],
-            attendance: []
-        };
-        participants.push(newP);
-        saveData();
-        document.getElementById('add-participant-form').reset();
-        showView('list');
-    }
-
-    function openDetails(id, initialTab = 'ippwa') {
-        currentParticipantId = id;
+    function openDetails(id, tab = 'ippwa') {
+        currentId = id;
         const p = participants.find(x => x.id === id);
         if (!p) return;
 
         document.getElementById('detail-name').textContent = p.name;
-        document.getElementById('detail-meta').textContent = `${TYPE_DESCRIPTIONS[p.type]} | Decyzja do: ${formatDatePL(p.decisionDate)}`;
+        document.getElementById('detail-meta').textContent = `${TYPE_LABELS[p.type]} | Decyzja do: ${formatDatePL(p.decisionDate)} | Przyjęcie: ${formatDatePL(p.admissionDate)}`;
+
+        document.getElementById('ippwa-agreement').checked = Boolean(p.ippwa.agreement);
+        document.getElementById('ippwa-form').value = p.ippwa.form || 'dzienny';
 
         renderIPPWA(p);
-        renderReviewTab(p);
-        renderAttendanceTab(p);
+        renderReview(p);
+        renderAttendance(p);
+        renderDocs(p);
 
         showView('details');
-        switchTab(initialTab);
+        switchTab(tab);
     }
 
-    function switchTab(tabName) {
-        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-        document.getElementById('tab-ippwa').classList.add('hidden');
-        document.getElementById('tab-review').classList.add('hidden');
-        document.getElementById('tab-attendance').classList.add('hidden');
-
-        const tabButtons = document.querySelectorAll('.tab');
-        if (tabName === 'ippwa') tabButtons[0].classList.add('active');
-        if (tabName === 'review') tabButtons[1].classList.add('active');
-        if (tabName === 'attendance') tabButtons[2].classList.add('active');
-
-        document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+    function switchTab(tab) {
+        document.querySelectorAll('.tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+        ['ippwa', 'review', 'attendance', 'docs'].forEach(t => {
+            document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        });
     }
 
-    // --- IPPWA ---
+    function saveIPPWAHeader() {
+        const p = participants.find(x => x.id === currentId);
+        p.ippwa.agreement = document.getElementById('ippwa-agreement').checked;
+        p.ippwa.form = document.getElementById('ippwa-form').value;
+        saveData();
+    }
+
     function renderIPPWA(p) {
         const container = document.getElementById('ippwa-questions');
         container.innerHTML = '';
-
         IPPWA_QUESTIONS.forEach(q => {
-            const savedVal = p.ippwa.answers[q.id] || '0';
-            let optionsHtml = q.options.map(opt => 
-                `<option value="${opt.val}" ${savedVal === opt.val ? 'selected' : ''}>${opt.text}</option>`
-            ).join('');
-
-            container.innerHTML += `
-                <div class="question-card">
-                    <label for="${q.id}">${q.label}</label>
-                    <select id="${q.id}">${optionsHtml}</select>
-                </div>
-            `;
+            const saved = p.ippwa.answers[q.id] || '0';
+            const opts = q.options.map(o => `<option value="${o.val}" ${saved === o.val ? 'selected' : ''}>${o.text}</option>`).join('');
+            container.innerHTML += `<div class="question-card"><label for="${q.id}">${q.label}</label><select id="${q.id}">${opts}</select></div>`;
         });
-
         document.getElementById('ippwa-notes').value = p.ippwa.notes || '';
-        generateIPPWASummary(p);
+        renderIPPWASummary(p);
     }
 
     function saveAndGenerateIPPWA() {
-        const p = participants.find(x => x.id === currentParticipantId);
-        IPPWA_QUESTIONS.forEach(q => {
-            p.ippwa.answers[q.id] = document.getElementById(q.id).value;
-        });
+        const p = participants.find(x => x.id === currentId);
+        IPPWA_QUESTIONS.forEach(q => { p.ippwa.answers[q.id] = document.getElementById(q.id).value; });
         saveData();
-        generateIPPWASummary(p);
+        renderIPPWASummary(p);
     }
 
-    function generateIPPWASummary(p) {
+    function renderIPPWASummary(p) {
         const list = document.getElementById('ippwa-trainings-list');
         const box = document.getElementById('ippwa-result');
         list.innerHTML = '';
@@ -581,16 +680,14 @@
             if (val !== undefined) {
                 const opt = q.options.find(o => o.val === val);
                 if (opt && opt.training) {
-                    list.innerHTML += `<li><strong>${opt.training}</strong></li>`;
+                    list.innerHTML += `<li>${opt.training}</li>`;
                     count++;
                 }
             }
         });
 
         if (Object.keys(p.ippwa.answers).length > 0) {
-            if (count === 0) {
-                list.innerHTML = '<li>Uczestnik jest samodzielny we wszystkich ocenionych obszarach – zaleca się podtrzymywanie dotychczasowych umiejętności.</li>';
-            }
+            if (count === 0) list.innerHTML = '<li>Brak wskazanych deficytów — podtrzymywanie dotychczasowych umiejętności.</li>';
             box.classList.remove('hidden');
         } else {
             box.classList.add('hidden');
@@ -598,140 +695,145 @@
     }
 
     function saveIPPWANotes() {
-        const p = participants.find(x => x.id === currentParticipantId);
+        const p = participants.find(x => x.id === currentId);
         p.ippwa.notes = document.getElementById('ippwa-notes').value;
         saveData();
-        alert('Uwagi do IPPWA zostały zapisane.');
+        alert('Zapisano uwagi do IPPWA.');
     }
 
-    // --- OCENA PÓŁROCZNA ---
-    function renderReviewTab(p) {
+    function renderReview(p) {
         const alertBox = document.getElementById('review-status-alert');
-        const daysLeft = daysUntil(p.nextReviewDate);
-        if (daysLeft < 0) {
+        const days = daysUntil(p.nextReviewDate);
+        if (days < 0) {
             alertBox.className = 'alert alert-danger';
-            alertBox.innerHTML = `Termin oceny półrocznej upłynął <strong>${formatDatePL(p.nextReviewDate)}</strong> (${Math.abs(daysLeft)} dni temu).`;
+            alertBox.innerHTML = `Termin oceny minął <strong>${formatDatePL(p.nextReviewDate)}</strong> (${Math.abs(days)} dni temu).`;
         } else {
             alertBox.className = 'alert alert-info';
-            alertBox.innerHTML = `Kolejna ocena półroczna powinna odbyć się do dnia: <strong>${formatDatePL(p.nextReviewDate)}</strong> (pozostało ${daysLeft} dni).`;
+            alertBox.innerHTML = `Kolejna ocena co najmniej raz na 6 miesięcy — do <strong>${formatDatePL(p.nextReviewDate)}</strong> (pozostało ${days} dni).`;
         }
-
-        document.getElementById('review-date-input').value = getTodayISO();
+        document.getElementById('review-date-input').value = todayISO();
         document.getElementById('review-notes-input').value = '';
-
         const hist = document.getElementById('review-history-list');
-        hist.innerHTML = p.reviews.length === 0 
-            ? '<li>Brak zapisanych ocen historycznych.</li>'
-            : p.reviews.map(r => `<li><strong>${formatDatePL(r.date)}:</strong> ${r.notes}</li>`).join('');
+        hist.innerHTML = p.reviews.length ? p.reviews.map(r => `<li><strong>${formatDatePL(r.date)}:</strong> ${r.notes}</li>`).join('') : '<li>Brak zapisanych ocen.</li>';
     }
 
     function saveSemiAnnualReview() {
-        const p = participants.find(x => x.id === currentParticipantId);
+        const p = participants.find(x => x.id === currentId);
         const date = document.getElementById('review-date-input').value;
         const notes = document.getElementById('review-notes-input').value.trim();
-
-        if (!date || !notes) {
-            alert('Podaj datę oraz opis postępów.');
-            return;
-        }
-
+        if (!date || !notes) return alert('Uzupełnij datę oraz opis rezultatów.');
         p.reviews.unshift({ date, notes });
         p.nextReviewDate = addMonths(date, 6);
         saveData();
-        renderReviewTab(p);
+        renderReview(p);
     }
 
-    // --- EWIDENCJA OBECNOŚCI ---
-    function countConsecutiveAbsences(attendanceList) {
-        // Sortuj od najnowszej daty
-        const sorted = [...attendanceList].sort((a, b) => b.date.localeCompare(a.date));
-        let count = 0;
-        for (const entry of sorted) {
-            if (entry.status === 'nieobecny') count++;
-            else break;
-        }
-        return count;
-    }
-
-    function renderAttendanceTab(p) {
-        document.getElementById('att-date').value = getTodayISO();
+    function renderAttendance(p) {
+        document.getElementById('att-date').value = todayISO();
         const tbody = document.getElementById('attendance-tbody');
         tbody.innerHTML = '';
-
         const sorted = [...p.attendance].sort((a, b) => b.date.localeCompare(a.date));
-        sorted.forEach((entry, idx) => {
-            const statusBadge = entry.status === 'obecny' 
-                ? '<span class="badge badge-success">Obecny</span>' 
-                : '<span class="badge badge-danger">Nieobecny</span>';
+        sorted.forEach(item => {
+            const badge = item.status === 'obecny' ? '<span class="badge badge-success">Obecny</span>' : '<span class="badge badge-danger">Nieobecny</span>';
             tbody.innerHTML += `
                 <tr>
-                    <td>${formatDatePL(entry.date)}</td>
-                    <td>${statusBadge}</td>
-                    <td>${entry.note || '-'}</td>
-                    <td><button class="btn btn-sm btn-danger" onclick="deleteAttendance('${entry.date}')">Usuń</button></td>
+                    <td>${formatDatePL(item.date)}</td>
+                    <td>${badge}</td>
+                    <td>${item.signer === 'pracownik' ? 'Pracownik' : 'Uczestnik'}</td>
+                    <td>${item.note || '-'}</td>
+                    <td><button class="btn btn-sm btn-danger" onclick="deleteAttendance('${item.date}')">Usuń</button></td>
                 </tr>
             `;
         });
-
         const streak = countConsecutiveAbsences(p.attendance);
         document.getElementById('consecutive-absences-count').textContent = streak;
-
-        const warning = document.getElementById('absence-warning');
-        if (streak > 10) {
-            warning.classList.remove('hidden');
-        } else {
-            warning.classList.add('hidden');
-        }
+        document.getElementById('absence-warning').classList.toggle('hidden', streak <= 10);
         toggleAbsenceNoteRequirement();
     }
 
     function toggleAbsenceNoteRequirement() {
-        const p = participants.find(x => x.id === currentParticipantId);
+        const p = participants.find(x => x.id === currentId);
         const status = document.getElementById('att-status').value;
         const streak = p ? countConsecutiveAbsences(p.attendance) : 0;
         const label = document.getElementById('att-note-label');
-
         if (status === 'nieobecny' && streak >= 10) {
-            label.innerHTML = '<span style="color:#dc2626;">Notatka / powód nieobecności (WYMAGANA — powyżej 10 dni nieobecności!):</span>';
+            label.innerHTML = '<span style="color:#dc2626;">Notatka / przyczyna nieobecności (WYMAGANA — &gt; 10 dni roboczych):</span>';
         } else {
-            label.textContent = 'Notatka / powód nieobecności (opcjonalnie):';
+            label.textContent = 'Notatka / przyczyna nieobecności:';
         }
     }
 
     function addAttendanceRecord() {
-        const p = participants.find(x => x.id === currentParticipantId);
+        const p = participants.find(x => x.id === currentId);
         const date = document.getElementById('att-date').value;
         const status = document.getElementById('att-status').value;
+        const signer = document.getElementById('att-signer').value;
         const note = document.getElementById('att-note').value.trim();
-
-        if (!date) {
-            alert('Wybierz datę.');
-            return;
+        if (!date) return alert('Wybierz datę.');
+        const streak = countConsecutiveAbsences(p.attendance);
+        if (status === 'nieobecny' && streak >= 10 && !note) {
+            return alert('Nieobecność przekracza 10 dni roboczych — wpisanie notatki jest wymagane.');
         }
-
-        const currentStreak = countConsecutiveAbsences(p.attendance);
-        if (status === 'nieobecny' && currentStreak >= 10 && !note) {
-            alert('Nieobecność przekracza 10 dni! Wprowadzenie notatki wyjaśniającej jest wymagane.');
-            return;
-        }
-
-        // Nadpisz wpis dla tej samej daty, jeśli istnieje
         p.attendance = p.attendance.filter(a => a.date !== date);
-        p.attendance.push({ date, status, note });
-
+        p.attendance.push({ date, status, signer, note });
         document.getElementById('att-note').value = '';
         saveData();
-        renderAttendanceTab(p);
+        renderAttendance(p);
     }
 
     function deleteAttendance(date) {
-        const p = participants.find(x => x.id === currentParticipantId);
+        const p = participants.find(x => x.id === currentId);
         p.attendance = p.attendance.filter(a => a.date !== date);
         saveData();
-        renderAttendanceTab(p);
+        renderAttendance(p);
     }
 
-    // Start aplikacji
+    function renderDocs(p) {
+        document.getElementById('doc-id').textContent = p.idDoc || '-';
+        document.getElementById('doc-birth').textContent = p.birth || '-';
+        document.getElementById('doc-contact').textContent = p.contact || '-';
+        document.getElementById('doc-guardian').textContent = p.guardian || '-';
+        document.getElementById('doc-admission').textContent = formatDatePL(p.admissionDate);
+        document.getElementById('doc-consent').checked = Boolean(p.consentThirdParty);
+    }
+
+    function saveDocConsent() {
+        const p = participants.find(x => x.id === currentId);
+        p.consentThirdParty = document.getElementById('doc-consent').checked;
+        saveData();
+    }
+
+    function renderCompliance() {
+        const places = Number(document.getElementById('comp-places').value) || 0;
+        const fte = Number(document.getElementById('comp-fte').value) || 0;
+        const lastTr = document.getElementById('comp-training-date').value;
+
+        const reqA = participants.filter(p => p.type === 'A').length / 7;
+        const reqBC = participants.filter(p => p.type === 'B' || p.type === 'C').length / 5;
+        const reqD = participants.filter(p => p.type === 'D').length / 3;
+        const reqTotal = +(reqA + reqBC + reqD).toFixed(2);
+        const maxExtra = Math.floor(places * 0.2);
+
+        let trStatus = 'Brak wpisu o szkoleniu (§ 23 ust. 1).';
+        if (lastTr) {
+            const nextTr = addMonths(lastTr, 6);
+            trStatus = `Ostatnie: ${formatDatePL(lastTr)} | Kolejne (≤ 6 mies.): ${formatDatePL(nextTr)}`;
+        }
+
+        document.getElementById('compliance-output').innerHTML = `
+            <p><strong>Minimalny wskaźnik etatów (§ 12):</strong> ${reqTotal} etatu (zadeklarowano: ${fte} etatu) — ${fte >= reqTotal ? '<span class="badge badge-success">Spełniony</span>' : '<span class="badge badge-danger">Poniżej minimum</span>'}</p>
+            <p><strong>Maks. liczba dodatkowych osób przy częstych nieobecnościach &gt; 10 dni roboczych (20%, § 7 ust. 9):</strong> ${maxExtra}</p>
+            <p><strong>Szkolenia zespołu (§ 23):</strong> ${trStatus}</p>
+        `;
+
+        const totalReviews = participants.reduce((s, p) => s + p.reviews.length, 0);
+        const totalAbsences = participants.reduce((s, p) => s + p.attendance.filter(a => a.status === 'nieobecny').length, 0);
+        document.getElementById('report-output').innerHTML = `
+            <p><strong>Termin przekazania sprawozdania (§ 25 ust. 3):</strong> do 15 lutego po okresie sprawozdawczym.</p>
+            <p>Liczba uczestników w ewidencji: <strong>${participants.length}</strong> | Odnotowane oceny IPPWA: <strong>${totalReviews}</strong> | Łączne wpisy nieobecności: <strong>${totalAbsences}</strong>.</p>
+        `;
+    }
+
     renderList();
 </script>
 </body>
